@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheffield | CSS spot gradient</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#1e0032;background:#f5f5fa}body{max-width:1100px;margin:40px auto;padding:0 24px}h1{font-size:clamp(24px,4vw,38px);margin-bottom:8px}p{line-height:1.6} .gradient {
+  background:
+    radial-gradient(ellipse 62% 115% at 3% 5%, #f5f5fa 38%, transparent 100%),
+    radial-gradient(ellipse 53% 95% at 12% 108%, #9cdce7 22%, #009e94 52%, transparent 100%),
+    radial-gradient(ellipse 32% 100% at 66% 107%, #1e0032 0%, #440099 42%, transparent 100%),
+    radial-gradient(ellipse 55% 110% at 80% 0%, #440099 0%, transparent 100%),
+    linear-gradient(115deg, #f5f5fa 20%, #bfaffa 48%, #7d6be1 85%);
+}
+.preview{aspect-ratio:2.1; width:100%;border-radius:4px}pre{overflow:auto;background:white;padding:20px;border:1px solid #d9d5e4;line-height:1.6;font-size:13px;white-space:pre-wrap}button{background:#6e00f5;color:white;border:0;border-radius:4px;padding:12px 18px;font:inherit;cursor:pointer}.palette{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.swatch{font-size:12px}.swatch i{display:block;width:75px;height:35px;border:1px solid #0001;border-radius:3px;margin-bottom:5px}small{display:block;margin-top:16px}</style>
+<h1>Sheffield spot gradient</h1><p>A CSS-only approximation of the supplied Version 3 brand gradient. Resize the browser to see the background adapt.</p><div class="gradient preview" role="img" aria-label="Soft white and teal on the left blending into dark violet and mid violet on the right"></div>
+<div class="palette" id="palette"></div><h2>Reusable CSS</h2><button id="copy">Copy CSS</button><pre id="code"></pre><small>Uses only Version 3 gradient colours. Electric Violet and Electric Teal are excluded from the gradient. The result is an approximation, not an exact reproduction of the artwork. Check text contrast wherever text is placed over the gradient.</small>
+<script>const css=[...document.styleSheets[0].cssRules].find(r=>r.selectorText==='.gradient').cssText;document.getElementById('code').textContent=css.replace(' { background:', ' {\n  background:').replace(/, radial-gradient/g,',\n    radial-gradient').replace(', linear-gradient',',\n    linear-gradient').replace('; }',';\n}');for(const [name,c] of [['Dark Violet','#1e0032'],['Brand Violet','#440099'],['Mid Violet','#7d6be1'],['Light Violet','#bfaffa'],['White','#f5f5fa'],['Teal','#009e94'],['Light Teal','#9cdce7']]){const e=document.createElement('div');e.className='swatch';e.innerHTML=`<i style="background:${c}"></i>${name}<br>${c}`;document.getElementById('palette').append(e)}document.getElementById('copy').onclick=async()=>{const el=document.getElementById('code');try{await navigator.clipboard.writeText(el.textContent);document.getElementById('copy').textContent='Copied!'}catch{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');}};</script></html>
